@@ -15,10 +15,11 @@ app.include_router(incidents_router)
 app.include_router(risk_router)
 app.include_router(response_router)
 
-# Allow the React + Vite dev server to communicate with FastAPI during local development.
+# Allow the deployed Cloudflare Pages frontend and local React + Vite dev server to communicate with FastAPI.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "https://sentinel-ai-bpm.pages.dev",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
     ],
